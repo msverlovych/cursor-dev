@@ -1,0 +1,306 @@
+@use '../../styles/variables' as *;
+
+.background {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.8s ease-out;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+// —— Sunny ——
+.sunny {
+  background: linear-gradient(
+    180deg,
+    #87ceeb 0%,
+    #b8e0f0 35%,
+    #e8f4f8 70%,
+    #fff9e6 100%
+  );
+}
+
+// Sun: wrapper contains corona, rays, and disc
+.sunWrap {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 140px;
+  animation: float 8s ease-in-out infinite;
+  z-index: 1;
+}
+
+.corona {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 235, 59, 0.25) 0%,
+    rgba(255, 193, 7, 0.12) 40%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.rays {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+}
+
+.ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 80px;
+  margin-left: -2px;
+  margin-top: -40px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 235, 59, 0.5) 0%,
+    transparent 100%
+  );
+  transform-origin: 50% 50%;
+  transform: rotate(calc(var(--i) * 30deg));
+}
+
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #fffde7 0%,
+    #fffacd 15%,
+    #ffeb3b 40%,
+    #ffc107 70%,
+    #ff9800 100%
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 0 50px 15px rgba(255, 235, 59, 0.45),
+    0 0 90px 35px rgba(255, 193, 7, 0.2),
+    inset -5px -5px 15px rgba(255, 152, 0, 0.2);
+  animation: sunPulse 4s ease-in-out infinite;
+}
+
+.cloud,
+.cloud2,
+.cloud3 {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  z-index: 1;
+  animation: drift 20s linear infinite;
+}
+
+.cloud {
+  width: 120px;
+  height: 45px;
+  top: 22%;
+  left: 15%;
+  box-shadow:
+    30px 0 0 -5px rgba(255, 255, 255, 0.8),
+    55px 5px 0 -10px rgba(255, 255, 255, 0.7);
+}
+
+.cloud2 {
+  width: 90px;
+  height: 35px;
+  top: 28%;
+  right: 20%;
+  animation-duration: 25s;
+  animation-delay: -5s;
+  box-shadow: 25px 0 0 -5px rgba(255, 255, 255, 0.75);
+}
+
+.cloud3 {
+  width: 70px;
+  height: 28px;
+  top: 18%;
+  left: 45%;
+  opacity: 0.7;
+  animation-duration: 28s;
+  animation-delay: -12s;
+  box-shadow: 20px 0 0 -4px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-8px);
+  }
+}
+
+@keyframes sunPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(calc(50vw - 60px)) translateY(-3px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 150px)) translateY(0);
+  }
+}
+
+// —— Rainy ——
+.rainy {
+  background: linear-gradient(
+    180deg,
+    #2c3e50 0%,
+    #34495e 30%,
+    #4a6a7c 60%,
+    #5d7a8a 100%
+  );
+}
+
+.rainBack,
+.rainMid,
+.rainFront {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rainMid {
+  z-index: 1;
+}
+
+.rainFront {
+  z-index: 1;
+}
+
+.dropBack {
+  position: absolute;
+  top: -20px;
+  left: calc(var(--i) * 2.8%);
+  width: 1.5px;
+  height: 16px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.25) 30%,
+    rgba(255, 255, 255, 0.35)
+  );
+  border-radius: 0 0 2px 2px;
+  transform: rotate(-2deg);
+  animation: fallBack linear infinite;
+  animation-duration: calc(0.9s + var(--i) * 0.025s);
+  animation-delay: calc(var(--i) * -0.04s);
+}
+
+.dropMid {
+  position: absolute;
+  top: -20px;
+  left: calc(var(--i) * 2.2%);
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.35) 30%,
+    rgba(255, 255, 255, 0.5)
+  );
+  border-radius: 0 0 2px 2px;
+  transform: rotate(-2deg);
+  animation: fallMid linear infinite;
+  animation-duration: calc(0.75s + var(--i) * 0.02s);
+  animation-delay: calc(var(--i) * -0.05s);
+}
+
+.dropFront {
+  position: absolute;
+  top: -20px;
+  left: calc(var(--i) * 1.9%);
+  width: 2.5px;
+  height: 24px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.4) 30%,
+    rgba(255, 255, 255, 0.55)
+  );
+  border-radius: 0 0 2px 2px;
+  transform: rotate(-2deg);
+  animation: fallFront linear infinite;
+  animation-duration: calc(0.6s + var(--i) * 0.018s);
+  animation-delay: calc(var(--i) * -0.06s);
+}
+
+@keyframes fallBack {
+  0% {
+    transform: translateY(-10px) translateX(0) rotate(-2deg);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(85vh) translateX(8px) rotate(-2deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(100vh) translateX(10px) rotate(-2deg);
+    opacity: 0.15;
+  }
+}
+
+@keyframes fallMid {
+  0% {
+    transform: translateY(-10px) translateX(0) rotate(-2deg);
+    opacity: 1;
+  }
+  88% {
+    transform: translateY(88vh) translateX(10px) rotate(-2deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(100vh) translateX(12px) rotate(-2deg);
+    opacity: 0.12;
+  }
+}
+
+@keyframes fallFront {
+  0% {
+    transform: translateY(-10px) translateX(0) rotate(-2deg);
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(90vh) translateX(12px) rotate(-2deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(100vh) translateX(14px) rotate(-2deg);
+    opacity: 0.1;
+  }
+}

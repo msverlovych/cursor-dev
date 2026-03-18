@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.message {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: 1rem;
+  color: $color-text-inverse;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.retry {
+  padding: 0.75rem 1.5rem;
+  font-family: $font-sans;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $color-text;
+  background: #fff;
+  border: none;
+  border-radius: $radius;
+  cursor: pointer;
+  box-shadow: $shadow;
+  transition: transform 0.1s, box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
